@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}
+.page{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;--bg:#efece6;--panel:#ffffff;--ink:#1b2740;--muted:#6c7689;--accent:#e6a23c;--line:rgba(27,39,64,.13);--avantbg:#1b2740;--apresbg:#e6a23c;--apresink:#1b2740;-webkit-font-smoothing:antialiased}
+.page.dark{--bg:#0f131b;--panel:#171d28;--ink:#eef1f6;--muted:#97a2b5;--line:rgba(255,255,255,.13)}
+.wrap{max-width:1340px;margin:0 auto;padding:62px 48px 110px}
+.kicker{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.015em;margin:18px 0 0}
+.lede{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--muted);max-width:680px;margin:20px 0 0}
+.hint{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.syncbtn{display:inline-flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;background:transparent;transition:all .15s;white-space:nowrap}
+.syncbtn:hover{color:var(--ink);border-color:var(--ink)}
+.syncdot{width:9px;height:9px;border-radius:50%;background:var(--muted);transition:all .15s}
+.syncbtn.on{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.syncbtn.on .syncdot{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+.hint b{color:var(--ink)}
+.section{margin-top:84px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.sec-num{font-family:'Space Mono',monospace;font-size:14px;color:var(--accent);font-weight:700;letter-spacing:.1em}
+.sec-title{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.01em;margin:0}
+.sec-note{margin:0 0 0 auto;text-align:right;color:var(--muted);font-size:15px;max-width:430px;line-height:1.45}
+.swatches{display:inline-flex;align-items:center;gap:8px;margin-left:6px;vertical-align:middle}
+.sw{width:15px;height:15px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
+.arrow{color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+.cmp{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 44px -28px rgba(20,28,48,.4)}
+.cmp-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#dfe3e8;-webkit-user-select:none;user-select:none}
+.cmp-img{position:absolute;inset:0}
+.cmp-img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp-before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.tag{position:absolute;top:14px;font-family:'Space Mono',monospace;font-size:11px;line-height:1;letter-spacing:.14em;font-weight:700;padding:7px 11px;border-radius:7px;pointer-events:none;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tag-a{left:14px;background:var(--avantbg);color:#fff}
+.tag-b{right:14px;background:var(--apresbg);color:var(--apresink)}
+.cmp-divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(0,0,0,.18);pointer-events:none;z-index:2}
+.cmp-knob{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#1b2740;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;box-shadow:0 3px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:ew-resize;z-index:4;opacity:0}
+.cmp-range:focus{outline:none}
+.cmp-range::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:100%;background:transparent;cursor:ew-resize}
+.cmp-range::-moz-range-thumb{width:48px;height:240px;border:0;background:transparent;cursor:ew-resize}
+.cmp-range::-moz-range-track{background:transparent}
+.cmp-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px}
+.cap-name{font-weight:600;font-size:15px;letter-spacing:-.005em;flex:1}
+.cap-idx{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);white-space:nowrap;order:3}
+.cap-fs{order:2;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 10px;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;transition:all .15s}
+.cap-fs:hover{color:var(--ink);border-color:var(--ink)}
+.cmp:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:var(--bg)}
+.cmp:fullscreen .cmp-stage{aspect-ratio:auto;flex:1}
+.cmp:fullscreen .cmp-cap{padding:18px 26px}
+.cmp:-webkit-full-screen{width:100vw;height:100vh}
+.cmp:-webkit-full-screen .cmp-stage{aspect-ratio:auto;flex:1}
+.foot{margin-top:80px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em}
+@media(max-width:860px){.wrap{padding:44px 22px 80px}.grid{grid-template-columns:1fr;gap:22px}.sec-head{flex-wrap:wrap}.sec-note{margin:6px 0 0;text-align:left}}
+</style></helmet><div class="page {{ themeClass }}"><div class="wrap"><header><p class="kicker">TBM 980 · Comparatif de configuration</p><h1 class="h1">Avant / Après</h1><p class="lede">Mise en évidence des évolutions entre deux états du modèle : éclairage de cabine retravaillé et sièges pilote / copilote redessinés. Mêmes angles de prise de vue pour une comparaison directe.</p><div class="controls"><span class="hint">Glissez <b>↔</b> pour révéler l'<b>Après</b></span><button class="syncbtn {{ syncActiveClass }}" type="button" onClick="{{ toggleSync }}"><span class="syncdot"></span>Synchroniser les curseurs</button></div></header>
+
+<section class="section"><div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Extérieur</h2><p class="sec-note"><b>Éclairage intérieur</b> de l'appareil retravaillé, visible à travers les hublots.</p></div><div class="grid"><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-ext-2.jpg" alt="Extérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-ext-2.jpg" alt="Extérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Profil gauche</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">EXT · 02</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-ext-3.jpg" alt="Extérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-ext-3.jpg" alt="Extérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Trois-quarts avant</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">EXT · 03</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-ext-4.jpg" alt="Extérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-ext-4.jpg" alt="Extérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Trois-quarts arrière</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">EXT · 04</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-ext-5.jpg" alt="Extérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-ext-5.jpg" alt="Extérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Vue plongeante</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">EXT · 05</span></div></div></div></section>
+
+<section class="section"><div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Intérieur</h2><p class="sec-note">Sièges <b>pilote &amp; copilote</b> redessinés : dossiers désormais assortis à la couleur de l'assise. Éclairage cabine adouci, moins surexposé.</p></div><div class="grid"><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-int-1.jpg" alt="Intérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-int-1.jpg" alt="Intérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Poste de pilotage & siège avant</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">INT · 01</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-int-2.jpg" alt="Intérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-int-2.jpg" alt="Intérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Cabine — sièges club</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">INT · 02</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-int-3.jpg" alt="Intérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-int-3.jpg" alt="Intérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Siège & commande cabine</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">INT · 03</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-int-4.jpg" alt="Intérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-int-4.jpg" alt="Intérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Cockpit vu de la cabine</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">INT · 04</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-int-5.jpg" alt="Intérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-int-5.jpg" alt="Intérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Cabine vers l'arrière</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">INT · 05</span></div></div><div class="cmp"><div class="cmp-stage"><div class="cmp-img"><img src="assets/apres-int-6.jpg" alt="Intérieur après"></div><div class="cmp-img cmp-before"><img src="assets/avant-int-6.jpg" alt="Intérieur avant"></div><span class="tag tag-a">AVANT</span><span class="tag tag-b">APRÈS</span><div class="cmp-divider"></div><div class="cmp-knob">↔</div><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div><div class="cmp-cap"><span class="cap-name">Cabine vers le cockpit</span><button class="cap-fs" type="button" aria-label="Plein écran" title="Plein écran">⛶</button><span class="cap-idx">INT · 06</span></div></div></div></section>
+
+<div class="foot"><span>TBM 980 </span><span>10 vues · Extérieur + Intérieur</span></div><template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="50" height="100" fill="#1b2740"></rect><rect x="50" width="50" height="100" fill="#e6a23c"></rect><circle cx="50" cy="50" r="15" fill="#ffffff"></circle><text x="50" y="57" font-family="monospace" font-size="16" text-anchor="middle" fill="#1b2740">↔</text></svg></template></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1340,&quot;height&quot;:920},&quot;startPos&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:50,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Comparateur&quot;},&quot;syncSliders&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comparateur&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Clair&quot;,&quot;Sombre&quot;],&quot;default&quot;:&quot;Clair&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Apparence&quot;}}">
+class Component extends DCLogic {
+  state = { sync: false };
+  componentDidMount(){ this.setState({ sync: !!(this.props.syncSliders ?? false) }); this.wire(); }
+  componentDidUpdate(){ this.wire(); }
+  wire(){
+    const start = Number(this.props.startPos ?? 50);
+    const cards = Array.from(document.querySelectorAll('.cmp'));
+    const resetStart = this._lastStart !== start;
+    this._lastStart = start;
+    cards.forEach(card => {
+      const range = card.querySelector('.cmp-range');
+      if(!range) return;
+      if(resetStart || !range.dataset.init){ range.value = start; range.dataset.init = '1'; }
+      card.style.setProperty('--pos', range.value + '%');
+      if(range.__h) range.removeEventListener('input', range.__h);
+      const h = () => {
+        const v = range.value;
+        if(this.state.sync){
+          cards.forEach(c => {
+            c.style.setProperty('--pos', v + '%');
+            const r = c.querySelector('.cmp-range');
+            if(r) r.value = v;
+          });
+        } else {
+          card.style.setProperty('--pos', v + '%');
+        }
+      };
+      range.__h = h;
+      range.addEventListener('input', h);
+      const fs = card.querySelector('.cap-fs');
+      if(fs && !fs.__h){
+        fs.__h = () => {
+          if(document.fullscreenElement){ document.exitFullscreen(); }
+          else if(card.requestFullscreen){ card.requestFullscreen(); }
+          else if(card.webkitRequestFullscreen){ card.webkitRequestFullscreen(); }
+        };
+        fs.addEventListener('click', fs.__h);
+      }
+    });
+  }
+  renderVals(){
+    return {
+      themeClass: (this.props.theme === 'Sombre') ? 'dark' : 'light',
+      syncActiveClass: this.state.sync ? 'on' : '',
+      toggleSync: () => this.setState(s => ({ sync: !s.sync }))
+    };
+  }
+}
+</script>
+</body>
+</html>
